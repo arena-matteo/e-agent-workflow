@@ -21,6 +21,7 @@ SUPPORTED_MAJOR = 2
 
 
 def _candidates(root: Path) -> List[Path]:
+    root = Path(root).resolve()  # one spelling of the root (Windows short 8.3 names, symlinks)
     found: List[Path] = []
     try:
         configured = load_json(root / STATE_DIR / "install.json")["layout"]["skills"]
