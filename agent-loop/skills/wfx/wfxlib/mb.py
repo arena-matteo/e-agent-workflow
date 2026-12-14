@@ -740,5 +740,5 @@ def update_context(root: Path, kb_dir: str, explicit: Optional[str], apply: bool
     changed = current != updated
     if apply and changed:
         write_atomic(path, updated, "\r\n" if "\r\n" in current else "\n")
-    return {"file": rel_posix(path, root) if path.is_relative_to(Path(root).resolve()) else str(path), "created": not existed,
+    return {"file": rel_posix(path, root) if path.resolve().is_relative_to(Path(root).resolve()) else str(path), "created": not existed,
             "changed": changed, "applied": bool(apply and changed), "diff": diff}
