@@ -2,6 +2,13 @@
 
 All notable changes to the agent-loop suite. Versions follow semantic versioning; the contracts (`skills/wfx/contracts/`) carry their own `version` and change independently.
 
+## [Unreleased]
+
+### Fixed
+
+- `wfx` found `agent-workflow` next to the suite only in folders named `agent-workflow2*`; a folder named `agent-workflow` (as in the e-agent-workflow repository) is found too.
+- On Windows, a root spelled with short 8.3 names (or reached through a symlink): `wf.py` was not looked up in the project folders and `wfx mb context` reported an absolute path instead of the project-relative one.
+
 ## [1.0.0] - 2026-12-11
 
 First release. Companion suite for agent-workflow 2.0.x; nothing inside agent-workflow is changed.
