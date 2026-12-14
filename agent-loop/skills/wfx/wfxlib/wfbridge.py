@@ -32,7 +32,7 @@ def _candidates(root: Path) -> List[Path]:
     found.append(Path(__file__).resolve().parents[2] / "agent-workflow" / "wf.py")  # the skills folder wfx itself is installed in
     suite_parent = Path(__file__).resolve().parents[4] if len(Path(__file__).resolve().parents) > 4 else None
     if suite_parent is not None and suite_parent.is_dir():
-        found += sorted(suite_parent.glob("agent-workflow2*/skills/agent-workflow/wf.py"))
+        found += sorted(suite_parent.glob("agent-workflow*/skills/agent-workflow/wf.py"))
     return found
 
 

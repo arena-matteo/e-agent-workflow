@@ -33,7 +33,7 @@ def find_wf() -> Optional[Path]:
     installed = SUITE_ROOT / "skills" / "agent-workflow" / "wf.py"  # the suite installed next to agent-workflow
     if installed.is_file():
         return installed.resolve()
-    for candidate in sorted(SUITE_ROOT.parent.glob("agent-workflow2*/skills/agent-workflow/wf.py")):
+    for candidate in sorted(SUITE_ROOT.parent.glob("agent-workflow*/skills/agent-workflow/wf.py")):
         return candidate.resolve()
     return None
 
