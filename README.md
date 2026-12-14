@@ -66,6 +66,7 @@ It is **not** a replacement for your CI/CD, code review, identity provider or ti
 | [agent-loop/INTEGRATED_LOOP_EXAMPLE.md](./agent-loop/INTEGRATED_LOOP_EXAMPLE.md) | A real recorded run of the whole loop |
 | [agent-workflow/README.md](https://github.com/arena-matteo/agent-workflow#readme) | The core method and its own user guide |
 | [CONTRIBUTING.md](./CONTRIBUTING.md) | How this repository is developed (branches, commits, releases) |
+| [SECURITY.md](./SECURITY.md) | How to report a vulnerability privately |
 
 ## Quick start
 
