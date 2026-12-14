@@ -1,0 +1,6 @@
+* text=auto
+# Handoff digests are computed over raw bytes: keep artifacts LF on every platform (Windows autocrlf).
+WORKFLOW_HANDOFFS/** text eol=lf
+# The example is a recorded run: never convert its files.
+examples/** -text
+*.zip binary

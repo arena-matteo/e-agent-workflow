@@ -1,0 +1,39 @@
+{
+  "kind": "kb-proposal",
+  "version": "1.0",
+  "proposal_id": "demo.kbp1",
+  "task_id": "demo",
+  "revision": 1,
+  "created_at": "2026-12-11T19:23:53Z",
+  "author": "Optimizer",
+  "rationale": "Learnings of the review of task demo (iteration 2)",
+  "origin": {
+    "type": "review",
+    "path": "WORKFLOW_HANDOFFS/demo/reflection/review.r2.json",
+    "sha256": "1c40603cd95f961c3cbca9d0e2d2106259c13aeba2e920a4e4ad4adcb204c40e"
+  },
+  "ops": [
+    {
+      "op": "append_section",
+      "file": "conventions.md",
+      "heading": "Lessons learned",
+      "text": "- [CONV-3] CSV exporters must quote values containing the delimiter (demo)",
+      "expect_sha256": "06300d85764a461783bdbb758b48a9367f02ac53c9c00e6c113f1771ffc011d7"
+    },
+    {
+      "op": "add_file",
+      "file": "decisions/ADR-0001-use-rfc-4180-quoting-for-every-csv.md",
+      "content": "---\nid: adr-0001\ntitle: Use RFC 4180 quoting for every CSV output of the project\nkind: decision\nsummary: Use RFC 4180 quoting for every CSV output of the project\ntags: [decision]\nstatus: proposed\ndate: 2026-12-11\nupdated: 2026-12-11\n---\n# Decision Record: Use RFC 4180 quoting for every CSV output of the project\n\n<!-- Same shape as the THINK decision record of agent-workflow: an approved THINK can be promoted to an ADR as it is.\n     Lifecycle: proposed -> accepted -> superseded (set `superseded_by`); never delete a decision. -->\n\n## Decision Point\n\nUse RFC 4180 quoting for every CSV output of the project\n\n## Options Evaluated\n\n### Option A\n\n- Pros / Cons / Effort / Risk: <FILL>\n\n### Option B\n\n- Pros / Cons / Effort / Risk: <FILL>\n\n## Chosen: <FILL: option>\n\n- [ADR1-1] Use RFC 4180 quoting for every CSV output of the project\n\nRationale: <FILL: evidence-based reason>.\n\n## Consequences\n\n- <FILL: what changes for other modules or projects; add `projects: [a, b]` to the front matter when more than one project is affected>\n\n## Reopen Condition\n\n<FILL: measurable condition that would trigger revisiting the decision>\n"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "WORKFLOW_HANDOFFS/demo/reflection/review.r2.json",
+      "sha256": "1c40603cd95f961c3cbca9d0e2d2106259c13aeba2e920a4e4ad4adcb204c40e"
+    }
+  ],
+  "approval": {
+    "status": "pending",
+    "evidence": null
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "task_id": "demo",
+  "plan_path": "WORKFLOW_HANDOFFS/demo/plan.r1.approved.json",
+  "plan_sha256": "d752c757a3562debab1673e67d4f8094894bebf9f912c4e14b0084da3f9d1845",
+  "step_id": "step-2",
+  "criterion_ref": "AC2",
+  "command": "python -m unittest discover -s tests",
+  "cwd": ".",
+  "started_at": "2026-12-11T19:22:24Z",
+  "duration_seconds": 0.406,
+  "exit_code": 0,
+  "timed_out": false,
+  "output_tail": ".\r\n----------------------------------------------------------------------\r\nRan 1 test in 0.000s\r\n\r\nOK\r\n",
+  "output_sha256": "1a52ff93b2b7c8bc576900f70c9062f5baedb573cf55507ec33070c999cd9b12",
+  "match": {
+    "exit_code": 0
+  },
+  "match_result": true
+}

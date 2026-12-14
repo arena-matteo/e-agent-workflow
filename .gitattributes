@@ -1,0 +1,5 @@
+* text=auto
+# Handoff digests are computed over raw bytes: keep artifacts LF on every platform.
+WORKFLOW_HANDOFFS/** text eol=lf
+*.zip binary
+# agent-loop/.gitattributes keeps its recorded example (examples/**) byte-exact.

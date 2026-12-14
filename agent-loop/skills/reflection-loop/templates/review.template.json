@@ -1,0 +1,51 @@
+{
+  "kind": "review",
+  "version": "1.0",
+  "review_id": "<FILL: <slug>.review.r<N>>",
+  "task_id": "<FILL: task slug>",
+  "revision": 1,
+  "iteration": 1,
+  "lens": "general",
+  "mode": "delivery",
+  "created_at": "<FILL: RFC 3339 UTC time, e.g. 2026-12-11T15:00:00Z>",
+  "reviewer": "<FILL: agent or person>",
+  "dossier": {
+    "path": "<FILL: WORKFLOW_HANDOFFS/<slug>/reflection/dossier.r<N>.json>",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "source_digest": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "verdict": "BLOCKED",
+  "summary": "<FILL: why this verdict; which dossier signals you confirmed or dismissed>",
+  "criteria_assessment": [
+    {
+      "criterion_ref": "<FILL: criterion id from the dossier; one entry per criterion>",
+      "status": "UNVERIFIABLE",
+      "basis": "none",
+      "note": "<FILL: what you checked and how>"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "category": "correctness",
+      "title": "<FILL: one line, 3-160 characters>",
+      "description": "<FILL: what is wrong and why it matters>",
+      "status": "open",
+      "location": {"path": "<FILL: project file>", "lines": "<FILL: e.g. 10-24>", "sha256": "0000000000000000000000000000000000000000000000000000000000000000"},
+      "criterion_refs": ["<FILL: criterion id>"],
+      "evidence": "<FILL: what you observed and how you know>",
+      "recommendation": "<FILL: what should change>",
+      "change_kind": "fix",
+      "verification_hint": {"instruction": "<FILL: command that would prove the fix>", "expected_result": "<FILL: expected result>", "match": {"exit_code": 0}}
+    }
+  ],
+  "previous_findings": [],
+  "test_assessment": {
+    "adequacy": "not_assessed",
+    "notes": "<FILL: how the tests were assessed>",
+    "gaps": []
+  },
+  "kb_learnings": [],
+  "limits": ["<FILL: what you could not evaluate, or remove this entry when nothing is missing>"]
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "loop-event",
+  "version": "1.0",
+  "task_id": "demo",
+  "seq": 3,
+  "at": "2026-12-11T19:22:59Z",
+  "actor": "alex",
+  "type": "iteration-started",
+  "data": {
+    "iteration": 2,
+    "seed": {
+      "path": "WORKFLOW_HANDOFFS/demo/reflection/change-seed.r1.json",
+      "sha256": "901000ee32d338fad55670af844b0930aaa30fd6527a4d55f5b29abb3c9b90c7"
+    },
+    "baseline_plan_revision": 1
+  }
+}

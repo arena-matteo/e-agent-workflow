@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "wfx change-seed: reviewed findings turned into the input of an agent-workflow change brief",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "version", "seed_id", "task_id", "revision", "iteration", "created_at", "from_review", "change", "baseline_plan", "envelope", "affected_paths", "candidate_criteria", "constraints", "out_of_scope", "test_seeds", "regression_hint", "deferred", "promptizer_handoff"],
+  "properties": {
+    "kind": {"const": "change-seed"},
+    "version": {"const": "1.0"},
+    "seed_id": {"$ref": "#/$defs/id"},
+    "task_id": {"$ref": "#/$defs/id"},
+    "revision": {"type": "integer", "minimum": 1},
+    "iteration": {"type": "integer", "minimum": 1},
+    "created_at": {"$ref": "#/$defs/timestamp"},
+    "from_review": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256", "review_id"],
+        "properties": {"path": {"$ref": "#/$defs/relpath"}, "sha256": {"$ref": "#/$defs/sha256"}, "review_id": {"$ref": "#/$defs/id"}}
+      }
+    },
+    "change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "trigger", "observed", "expected"],
+      "properties": {
+        "kind": {"enum": ["fix", "change_request", "evolution"]},
+        "trigger": {"type": "string", "minLength": 1},
+        "observed": {"type": "string", "minLength": 1},
+        "expected": {"type": "string", "minLength": 1}
+      }
+    },
+    "baseline_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "revision", "sha256"],
+      "properties": {"path": {"$ref": "#/$defs/relpath"}, "revision": {"type": "integer", "minimum": 1}, "sha256": {"$ref": "#/$defs/sha256"}}
+    },
+    "envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifacts", "facts"],
+      "properties": {
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "path", "purpose", "sha256"],
+            "properties": {"id": {"$ref": "#/$defs/id"}, "path": {"$ref": "#/$defs/relpath"}, "purpose": {"type": "string", "minLength": 1}, "sha256": {"$ref": "#/$defs/sha256"}}
+          }
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "statement", "source_ref", "locator"],
+            "properties": {"id": {"$ref": "#/$defs/id"}, "statement": {"type": "string", "minLength": 1}, "source_ref": {"$ref": "#/$defs/id"}, "locator": {"type": "string", "minLength": 1}}
+          }
+        }
+      }
+    },
+    "affected_paths": {"type": "array", "items": {"$ref": "#/$defs/relpath"}},
+    "candidate_criteria": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["change", "regression"],
+      "properties": {
+        "change": {"type": "array", "items": {"$ref": "#/$defs/criterion"}},
+        "regression": {"type": "array", "items": {"$ref": "#/$defs/criterion"}}
+      }
+    },
+    "constraints": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "out_of_scope": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "test_seeds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "target", "description", "suggested_check", "plan_role"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "target": {"$ref": "#/$defs/relpath"},
+          "description": {"type": "string", "minLength": 1},
+          "suggested_check": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["instruction", "expected_result"],
+            "properties": {"instruction": {"type": "string", "minLength": 1}, "expected_result": {"type": "string", "minLength": 1}}
+          },
+          "plan_role": {"const": "pin"}
+        }
+      }
+    },
+    "regression_hint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["suite_commands", "note"],
+      "properties": {"suite_commands": {"type": "array", "items": {"type": "string", "minLength": 1}}, "note": {"type": "string"}}
+    },
+    "deferred": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "promptizer_handoff": {"type": "string", "minLength": 20}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "relpath": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*\\\\)(?!.*:)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},
+    "timestamp": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$"},
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "condition", "verification"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "condition": {"type": "string", "minLength": 1},
+        "verification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "instruction", "expected_result"],
+          "properties": {
+            "kind": {"enum": ["command", "observation"]},
+            "instruction": {"type": "string", "minLength": 1},
+            "expected_result": {"type": "string", "minLength": 1},
+            "match": {
+              "type": "object",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {"exit_code": {"type": "integer"}, "regex": {"type": "string", "minLength": 1}}
+            }
+          }
+        }
+      }
+    }
+  }
+}

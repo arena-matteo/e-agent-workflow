@@ -1,0 +1,155 @@
+{
+  "schema_version": "2.0",
+  "task_id": "demo",
+  "handoff_id": "demo.brief.r2",
+  "revision": 2,
+  "created_at": "2026-12-11T19:23:02Z",
+  "stage": "brief",
+  "producer": "Promptizer",
+  "consumer": "Prompter",
+  "predecessor": null,
+  "intent": {
+    "objective": "Quote CSV values that contain commas",
+    "task_class": "small_change"
+  },
+  "scope": {
+    "allowed_paths": [
+      "src",
+      "tests",
+      "WORKFLOW_HANDOFFS/demo"
+    ],
+    "exclusions": [
+      "No change to src/core.py"
+    ],
+    "constraints": [
+      "Standard library only"
+    ]
+  },
+  "context": {
+    "facts": [
+      {
+        "id": "F1",
+        "statement": "The project is a small Python package under src/",
+        "source_ref": "A1",
+        "locator": "line 3"
+      }
+    ],
+    "assumptions": [],
+    "blocking_unknowns": []
+  },
+  "artifacts": [
+    {
+      "id": "A1",
+      "path": "README.md",
+      "purpose": "Project overview"
+    },
+    {
+      "id": "REQ",
+      "path": "WORKFLOW_HANDOFFS/demo/orchestration/request.r2.md",
+      "purpose": "Optimized request for the Promptizer (r2, iteration 2)",
+      "sha256": "7dfab7da774cff5fc8716abe135953b99cc7e409966e4d97ad7abb0ffba9ce14"
+    },
+    {
+      "id": "SD-SEED",
+      "path": "WORKFLOW_HANDOFFS/demo/reflection/change-seed.r1.json",
+      "purpose": "Change seed this change was derived from",
+      "sha256": "901000ee32d338fad55670af844b0930aaa30fd6527a4d55f5b29abb3c9b90c7"
+    },
+    {
+      "id": "SD-PLAN",
+      "path": "WORKFLOW_HANDOFFS/demo/plan.r1.approved.json",
+      "purpose": "Baseline approved plan of the change (revision 1)",
+      "sha256": "d752c757a3562debab1673e67d4f8094894bebf9f912c4e14b0084da3f9d1845"
+    },
+    {
+      "id": "SD-RPT-step-1",
+      "path": "WORKFLOW_HANDOFFS/demo/report.step-1.r1.json",
+      "purpose": "Report of step step-1 (baseline evidence)",
+      "sha256": "5d204d7fd83660d88451ecbd8ddac7c23348a38b41a66fba6f10cd054ac4f31b"
+    },
+    {
+      "id": "SD-RPT-step-2",
+      "path": "WORKFLOW_HANDOFFS/demo/report.step-2.r1.json",
+      "purpose": "Report of step step-2 (baseline evidence)",
+      "sha256": "d8431cef5f57ded16c425b1ef1000894beb0850208ed0da8b0020e9c804f2b3a"
+    },
+    {
+      "id": "SD-REVIEW",
+      "path": "WORKFLOW_HANDOFFS/demo/reflection/review.r1.json",
+      "purpose": "Review that found the issue (general lens)",
+      "sha256": "1115696d63441ee46d56bc8d17ac16ca5694217197a2f39616e08ccd7409a3f9"
+    },
+    {
+      "id": "SD-DOSSIER",
+      "path": "WORKFLOW_HANDOFFS/demo/reflection/dossier.r1.json",
+      "purpose": "Dossier the review is based on",
+      "sha256": "dc559e75ed190537085eecac0c58563247eceebd8a15b27bd2a0edfa0cf655bc"
+    },
+    {
+      "id": "SD-KB-PACK",
+      "path": "WORKFLOW_HANDOFFS/demo/context/kb-pack.r1.md",
+      "purpose": "Memory Bank context of the delivered iteration (frozen)",
+      "sha256": "d499854405e77473e7a3546379f8d4420234b2a462f0c29b33a56462ccb25caa"
+    },
+    {
+      "id": "KB-PACK",
+      "path": "WORKFLOW_HANDOFFS/demo/context/kb-pack.r2.md",
+      "purpose": "Frozen Memory Bank context for this task (pack r2)",
+      "sha256": "5628ef286e8445d16f3dc30f13d37389db495067b50cab957ed36ae31ea3a3b8"
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC1",
+      "condition": "to_csv joins the values with commas",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -c \"import sys; sys.path.insert(0, 'src'); import exporter; sys.exit(0 if exporter.to_csv([1, 2, 3]) == '1,2,3' else 1)\"",
+        "expected_result": "exit code 0",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "AC2",
+      "condition": "the unit tests of the exporter pass",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -m unittest discover -s tests",
+        "expected_result": "exit code 0",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "AC3",
+      "condition": "values that contain commas are quoted",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -c \"import sys; sys.path.insert(0, 'src'); import exporter; sys.exit(0 if exporter.to_csv(['a,b', 'c']) == '\\\"a,b\\\",c' else 1)\"",
+        "expected_result": "exit code 0",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    }
+  ],
+  "approval": {
+    "status": "pending",
+    "evidence": null
+  },
+  "payload": {
+    "summary": "CHANGE kind=fix task=demo baseline_plan=WORKFLOW_HANDOFFS/demo/plan.r1.approved.json rev=1\nReview demo.review.r1: 1 open finding(s) after delivery",
+    "change": {
+      "kind": "fix",
+      "baseline_plan": {
+        "path": "WORKFLOW_HANDOFFS/demo/plan.r1.approved.json",
+        "revision": 1
+      },
+      "trigger": "Review demo.review.r1: 1 open finding(s) after delivery"
+    }
+  },
+  "next_action": "Prompter drafts the English implementation prompt; do not plan or implement."
+}

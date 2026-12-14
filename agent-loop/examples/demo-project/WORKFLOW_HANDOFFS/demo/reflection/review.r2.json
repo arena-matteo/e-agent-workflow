@@ -1,0 +1,65 @@
+{
+  "kind": "review",
+  "version": "1.0",
+  "review_id": "demo.review.r2",
+  "task_id": "demo",
+  "revision": 2,
+  "iteration": 2,
+  "lens": "general",
+  "mode": "delivery",
+  "created_at": "2026-12-11T19:23:38Z",
+  "reviewer": "Evaluator",
+  "dossier": {
+    "path": "WORKFLOW_HANDOFFS/demo/reflection/dossier.r2.json",
+    "sha256": "6a59f63c72041ffb26787538f6d537e1c672d9820c99f15e4915e903d5c9ca68",
+    "source_digest": "01d9184440e8d173548fd9c924742d0bb76ed783de919acb62fb217b03d05afe"
+  },
+  "verdict": "APPROVE",
+  "summary": "Quoting fixed.",
+  "criteria_assessment": [
+    {
+      "criterion_ref": "AC1",
+      "status": "MET",
+      "basis": "both",
+      "note": "ok"
+    },
+    {
+      "criterion_ref": "AC2",
+      "status": "MET",
+      "basis": "both",
+      "note": "ok"
+    },
+    {
+      "criterion_ref": "AC3",
+      "status": "MET",
+      "basis": "both",
+      "note": "ok"
+    }
+  ],
+  "findings": [],
+  "test_assessment": {
+    "adequacy": "adequate",
+    "notes": "ok",
+    "gaps": []
+  },
+  "kb_learnings": [
+    {
+      "id": "L1",
+      "type": "lesson",
+      "statement": "CSV exporters must quote values containing the delimiter"
+    },
+    {
+      "id": "L2",
+      "type": "decision",
+      "statement": "Use RFC 4180 quoting for every CSV output of the project"
+    }
+  ],
+  "limits": [],
+  "previous_findings": [
+    {
+      "ref": "F1@r1",
+      "status": "resolved",
+      "note": "AC3 passes"
+    }
+  ]
+}

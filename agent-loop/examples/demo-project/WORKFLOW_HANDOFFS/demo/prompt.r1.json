@@ -1,0 +1,111 @@
+{
+  "schema_version": "2.0",
+  "task_id": "demo",
+  "handoff_id": "demo.prompt.r1",
+  "revision": 1,
+  "created_at": "2026-12-11T19:22:03Z",
+  "stage": "prompt",
+  "producer": "Prompter",
+  "consumer": "Planner",
+  "predecessor": {
+    "path": "WORKFLOW_HANDOFFS/demo/brief.r1.json",
+    "handoff_id": "demo.brief.r1",
+    "revision": 1,
+    "sha256": "79a6c5df2da8c86d6a46423c49870731a9e0cb7525efefab6c25668f11f08996"
+  },
+  "intent": {
+    "objective": "Add a CSV export function to src/exporter.py with a unit test",
+    "task_class": "small_change"
+  },
+  "scope": {
+    "allowed_paths": [
+      "src",
+      "tests",
+      "WORKFLOW_HANDOFFS/demo"
+    ],
+    "exclusions": [
+      "No change to src/core.py"
+    ],
+    "constraints": [
+      "SAFE-1: Standard library only."
+    ]
+  },
+  "context": {
+    "facts": [
+      {
+        "id": "F1",
+        "statement": "The project is a small Python package under src/",
+        "source_ref": "A1",
+        "locator": "line 3"
+      },
+      {
+        "id": "KB-SAFE-1",
+        "statement": "Standard library only.",
+        "source_ref": "KB-PACK",
+        "locator": "line 20 (Safety and preservation > Constraints)"
+      },
+      {
+        "id": "KB-VER-1",
+        "statement": "Unit tests: `python -m unittest discover -s tests` -> exit code 0",
+        "source_ref": "KB-PACK",
+        "locator": "line 31 (Verification > Regression suite)"
+      }
+    ],
+    "assumptions": [],
+    "blocking_unknowns": []
+  },
+  "artifacts": [
+    {
+      "id": "A1",
+      "path": "README.md",
+      "purpose": "Project overview"
+    },
+    {
+      "id": "REQ",
+      "path": "WORKFLOW_HANDOFFS/demo/orchestration/request.r1.md",
+      "purpose": "Optimized request for the Promptizer (r1, iteration 1)",
+      "sha256": "9aefc52048fbd8ad4e00f84b36fb6d63de6fb27df257b0994187cba6276850ba"
+    },
+    {
+      "id": "KB-PACK",
+      "path": "WORKFLOW_HANDOFFS/demo/context/kb-pack.r1.md",
+      "purpose": "Frozen Memory Bank context for this task (pack r1)",
+      "sha256": "d499854405e77473e7a3546379f8d4420234b2a462f0c29b33a56462ccb25caa"
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC1",
+      "condition": "to_csv joins the values with commas",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -c \"import sys; sys.path.insert(0, 'src'); import exporter; sys.exit(0 if exporter.to_csv([1, 2, 3]) == '1,2,3' else 1)\"",
+        "expected_result": "exit code 0",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "AC2",
+      "condition": "the unit tests of the exporter pass",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -m unittest discover -s tests",
+        "expected_result": "exit code 0",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    }
+  ],
+  "approval": {
+    "status": "pending",
+    "evidence": null
+  },
+  "payload": {
+    "implementation_prompt": "## Objective\nAdd a CSV export function to src/exporter.py with a unit test\n## DONE WHEN\nevery criterion passes",
+    "done_when": "every criterion PASS"
+  },
+  "next_action": "Planner drafts the smallest verifiable plan; do not implement."
+}

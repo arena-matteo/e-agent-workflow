@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "wfx kb-proposal: a human-approved change of the Memory Bank (create-only, content-bound approval)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "version", "proposal_id", "task_id", "revision", "created_at", "author", "rationale", "origin", "ops", "evidence", "approval"],
+  "properties": {
+    "kind": {"const": "kb-proposal"},
+    "version": {"const": "1.0"},
+    "proposal_id": {"$ref": "#/$defs/id"},
+    "task_id": {"$ref": "#/$defs/id"},
+    "revision": {"type": "integer", "minimum": 1},
+    "created_at": {"$ref": "#/$defs/timestamp"},
+    "author": {"type": "string", "minLength": 1},
+    "rationale": {"type": "string", "minLength": 1},
+    "origin": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "path", "sha256"],
+          "properties": {
+            "type": {"enum": ["review", "report", "manual"]},
+            "path": {"$ref": "#/$defs/relpath"},
+            "sha256": {"$ref": "#/$defs/sha256"}
+          }
+        }
+      ]
+    },
+    "ops": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["op", "file", "heading", "text"],
+            "properties": {
+              "op": {"enum": ["append_section", "replace_section"]},
+              "file": {"$ref": "#/$defs/kbfile"},
+              "heading": {"type": "string", "minLength": 1},
+              "text": {"type": "string", "minLength": 1},
+              "expect_sha256": {"$ref": "#/$defs/sha256"}
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["op", "file", "content"],
+            "properties": {
+              "op": {"const": "add_file"},
+              "file": {"$ref": "#/$defs/kbfile"},
+              "content": {"type": "string", "minLength": 1}
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["op", "file", "field", "value"],
+            "properties": {
+              "op": {"const": "set_field"},
+              "file": {"$ref": "#/$defs/kbfile"},
+              "field": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_-]*$"},
+              "value": {"type": "string"},
+              "expect_sha256": {"$ref": "#/$defs/sha256"}
+            }
+          }
+        ]
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256"],
+        "properties": {"path": {"$ref": "#/$defs/relpath"}, "sha256": {"$ref": "#/$defs/sha256"}, "note": {"type": "string"}}
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "evidence"],
+      "properties": {
+        "status": {"enum": ["pending", "approved", "rejected"]},
+        "evidence": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["approved_by", "approved_at", "statement", "approved_sha256"],
+              "properties": {
+                "approved_by": {"type": "string", "minLength": 1},
+                "approved_at": {"$ref": "#/$defs/timestamp"},
+                "statement": {"type": "string", "minLength": 1},
+                "source_ref": {"type": "string", "minLength": 1},
+                "approved_sha256": {"$ref": "#/$defs/sha256"}
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "relpath": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*\\\\)(?!.*:)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},
+    "kbfile": {"type": "string", "minLength": 4, "pattern": "^(?!/)(?!.*\\\\)(?!.*:)(?!.*(?:^|/)\\.\\.(?:/|$)).+\\.md$"},
+    "timestamp": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$"}
+  }
+}

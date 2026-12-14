@@ -1,0 +1,89 @@
+{
+  "kind": "review",
+  "version": "1.0",
+  "review_id": "demo.review.r1",
+  "task_id": "demo",
+  "revision": 1,
+  "iteration": 1,
+  "lens": "general",
+  "mode": "delivery",
+  "created_at": "2026-12-11T19:22:40Z",
+  "reviewer": "Evaluator",
+  "dossier": {
+    "path": "WORKFLOW_HANDOFFS/demo/reflection/dossier.r1.json",
+    "sha256": "dc559e75ed190537085eecac0c58563247eceebd8a15b27bd2a0edfa0cf655bc",
+    "source_digest": "c1f8d083202eb72989ebf4f2685a7d4735246d915004b887e7940e710981aec0"
+  },
+  "verdict": "CHANGES_REQUESTED",
+  "summary": "to_csv does not quote commas.",
+  "criteria_assessment": [
+    {
+      "criterion_ref": "AC1",
+      "status": "MET",
+      "basis": "both",
+      "note": "ok"
+    },
+    {
+      "criterion_ref": "AC2",
+      "status": "MET",
+      "basis": "evidence",
+      "note": "ok"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "category": "correctness",
+      "title": "to_csv does not quote values that contain commas",
+      "description": "A value like 'a,b' makes an ambiguous row.",
+      "status": "open",
+      "location": {
+        "path": "src/exporter.py",
+        "lines": "1-2",
+        "sha256": "6b829ef19dfc79482a06f4e7223b7a86d0bdbcf6e6ab8e593b8a7a4351fd5e87"
+      },
+      "criterion_refs": [
+        "AC1"
+      ],
+      "evidence": "Read src/exporter.py: values are joined without quoting.",
+      "recommendation": "Quote values with commas",
+      "change_kind": "fix",
+      "verification_hint": {
+        "instruction": "python -c \"import sys; sys.path.insert(0, 'src'); import exporter; sys.exit(0 if exporter.to_csv(['a,b', 'c']) == '\\\"a,b\\\",c' else 1)\"",
+        "expected_result": "exit code 0",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    }
+  ],
+  "test_assessment": {
+    "adequacy": "gaps",
+    "notes": "happy path only",
+    "gaps": [
+      {
+        "id": "T1",
+        "target": "tests/test_exporter.py",
+        "description": "no test for commas",
+        "suggested_check": {
+          "instruction": "python -m unittest discover -s tests",
+          "expected_result": "exit code 0"
+        }
+      }
+    ]
+  },
+  "kb_learnings": [
+    {
+      "id": "L1",
+      "type": "lesson",
+      "statement": "CSV exporters must quote values containing the delimiter"
+    },
+    {
+      "id": "L2",
+      "type": "decision",
+      "statement": "Use RFC 4180 quoting for every CSV output of the project"
+    }
+  ],
+  "limits": []
+}

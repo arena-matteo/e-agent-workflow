@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "wfx loop-event: one create-only entry of the Orchestrator ledger (human decisions and loop boundaries)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "version", "task_id", "seq", "at", "actor", "type", "data"],
+  "properties": {
+    "kind": {"const": "loop-event"},
+    "version": {"const": "1.0"},
+    "task_id": {"$ref": "#/$defs/id"},
+    "seq": {"type": "integer", "minimum": 1},
+    "at": {"$ref": "#/$defs/timestamp"},
+    "actor": {"type": "string", "minLength": 1},
+    "type": {"enum": ["loop-opened", "decision", "iteration-started", "reservations-accepted", "kb-update", "loop-closed", "note"]},
+    "data": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"type": {"const": "loop-opened"}}},
+      "then": {"properties": {"data": {"type": "object", "required": ["request"], "properties": {"request": {"type": "object", "required": ["text", "sha256"]}}}}}
+    },
+    {
+      "if": {"properties": {"type": {"const": "decision"}}},
+      "then": {"properties": {"data": {"type": "object", "required": ["outcome", "reason", "iteration"], "properties": {"outcome": {"enum": ["accept", "iterate", "escalate", "stop"]}, "reason": {"type": "string", "minLength": 3}, "iteration": {"type": "integer", "minimum": 1}}}}}
+    },
+    {
+      "if": {"properties": {"type": {"const": "iteration-started"}}},
+      "then": {"properties": {"data": {"type": "object", "required": ["iteration"], "properties": {"iteration": {"type": "integer", "minimum": 2}}}}}
+    },
+    {
+      "if": {"properties": {"type": {"const": "kb-update"}}},
+      "then": {"properties": {"data": {"type": "object", "required": ["outcome"], "properties": {"outcome": {"enum": ["applied", "rejected", "deferred"]}}}}}
+    },
+    {
+      "if": {"properties": {"type": {"const": "loop-closed"}}},
+      "then": {"properties": {"data": {"type": "object", "required": ["outcome", "reason"], "properties": {"outcome": {"enum": ["accepted", "stopped", "escalated"]}, "reason": {"type": "string", "minLength": 3}}}}}
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "timestamp": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$"}
+  }
+}

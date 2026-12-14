@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "wfx kb-applied: record of an applied Memory Bank proposal (create-only audit trail)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "version", "proposal_id", "task_id", "applied_at", "applied_by", "proposal", "files", "index_digest"],
+  "properties": {
+    "kind": {"const": "kb-applied"},
+    "version": {"const": "1.0"},
+    "proposal_id": {"$ref": "#/$defs/id"},
+    "task_id": {"$ref": "#/$defs/id"},
+    "applied_at": {"$ref": "#/$defs/timestamp"},
+    "applied_by": {"type": "string", "minLength": 1},
+    "proposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {"path": {"type": "string", "minLength": 1}, "sha256": {"$ref": "#/$defs/sha256"}}
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "before_sha256", "after_sha256"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "before_sha256": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/sha256"}]},
+          "after_sha256": {"$ref": "#/$defs/sha256"}
+        }
+      }
+    },
+    "index_digest": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "timestamp": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$"}
+  }
+}

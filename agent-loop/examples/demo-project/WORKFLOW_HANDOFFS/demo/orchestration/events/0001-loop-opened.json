@@ -1,0 +1,15 @@
+{
+  "kind": "loop-event",
+  "version": "1.0",
+  "task_id": "demo",
+  "seq": 1,
+  "at": "2026-12-11T19:21:57Z",
+  "actor": "alex",
+  "type": "loop-opened",
+  "data": {
+    "request": {
+      "text": "Add a CSV export function with a unit test to the demo exporter",
+      "sha256": "262bfb6ae82c6475f9a9e26f1a5fd2632a528d103d53f82dc004d95b859943a4"
+    }
+  }
+}

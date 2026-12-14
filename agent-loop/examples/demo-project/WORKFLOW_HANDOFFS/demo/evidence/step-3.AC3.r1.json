@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "task_id": "demo",
+  "plan_path": "WORKFLOW_HANDOFFS/demo/plan.r2.approved.json",
+  "plan_sha256": "f2fa2fe54ba39123e3607fda842ecf105023811bf67363474ae612cfe537d044",
+  "step_id": "step-3",
+  "criterion_ref": "AC3",
+  "command": "python -c \"import sys; sys.path.insert(0, 'src'); import exporter; sys.exit(0 if exporter.to_csv(['a,b', 'c']) == '\\\"a,b\\\",c' else 1)\"",
+  "cwd": ".",
+  "started_at": "2026-12-11T19:23:24Z",
+  "duration_seconds": 0.235,
+  "exit_code": 0,
+  "timed_out": false,
+  "output_tail": "",
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "match": {
+    "exit_code": 0
+  },
+  "match_result": true
+}

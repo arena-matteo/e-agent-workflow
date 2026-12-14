@@ -1,0 +1,4 @@
+# Needed to validate the wfx sidecars (`wfx validate`, and every command that writes one).
+# Everything else in wfx uses the Python standard library (Python >= 3.9). The agent-workflow validator that wfx calls
+# for the handoff envelopes has the same requirement (see agent-workflow's own requirements.txt).
+jsonschema>=4.23.0

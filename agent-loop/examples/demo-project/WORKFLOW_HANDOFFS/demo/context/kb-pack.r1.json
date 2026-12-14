@@ -1,0 +1,139 @@
+{
+  "kind": "kb-pack",
+  "version": "1.0",
+  "task_id": "demo",
+  "revision": 1,
+  "created_at": "2026-12-11T19:21:57Z",
+  "kb": {
+    "dir": "memory-bank",
+    "digest": "503fd1f25da2022e898e83ca84f7b81f4dcbf6b295f27bf0e6af350fb5dd1092",
+    "extra": []
+  },
+  "selection": {
+    "query": "Add a CSV export function with a unit test to the demo exporter",
+    "tags": [],
+    "paths": [],
+    "include": [],
+    "lean": false,
+    "budget_chars": 12000,
+    "used_chars": 1805
+  },
+  "sources": [
+    {
+      "id": "safety",
+      "path": "memory-bank/safety.md",
+      "kind": "safety",
+      "origin": "project",
+      "sha256": "e450bac96f14caa05de490a9b25f23924f4573cca6606b5eaff262d28c423efe",
+      "reason": "safety",
+      "score": 0.0
+    },
+    {
+      "id": "verification",
+      "path": "memory-bank/verification.md",
+      "kind": "verification",
+      "origin": "project",
+      "sha256": "fb21cbe03a914e920bed73808c4101dd014bdc1021401a847d04313d0eba38c6",
+      "reason": "verification",
+      "score": 1.0
+    },
+    {
+      "id": "architecture",
+      "path": "memory-bank/architecture.md",
+      "kind": "core",
+      "origin": "project",
+      "sha256": "c45cbae33e5755cedce103008998dd402bba346c9269c0059aa4184ebd43e106",
+      "reason": "core",
+      "score": 1.0
+    }
+  ],
+  "omitted": [
+    {
+      "id": "active-context",
+      "reason": "unfilled",
+      "score": 0.0
+    },
+    {
+      "id": "conventions",
+      "reason": "unfilled",
+      "score": 0.0
+    },
+    {
+      "id": "glossary",
+      "reason": "unfilled",
+      "score": 0.0
+    },
+    {
+      "id": "progress",
+      "reason": "unfilled",
+      "score": 0.0
+    },
+    {
+      "id": "project-brief",
+      "reason": "unfilled",
+      "score": 0.0
+    },
+    {
+      "id": "tech-stack",
+      "reason": "unfilled",
+      "score": 0.0
+    }
+  ],
+  "pack": {
+    "path": "WORKFLOW_HANDOFFS/demo/context/kb-pack.r1.md",
+    "sha256": "d499854405e77473e7a3546379f8d4420234b2a462f0c29b33a56462ccb25caa"
+  },
+  "warnings": [
+    "6 unfilled template entries left out of the pack: active-context, conventions, glossary, progress, project-brief, tech-stack"
+  ],
+  "envelope": {
+    "artifacts": [
+      {
+        "id": "KB-PACK",
+        "path": "WORKFLOW_HANDOFFS/demo/context/kb-pack.r1.md",
+        "purpose": "Frozen Memory Bank context for this task (pack r1)",
+        "sha256": "d499854405e77473e7a3546379f8d4420234b2a462f0c29b33a56462ccb25caa"
+      }
+    ],
+    "facts": [
+      {
+        "id": "KB-SAFE-1",
+        "statement": "Standard library only.",
+        "source_ref": "KB-PACK",
+        "locator": "line 20 (Safety and preservation > Constraints)"
+      },
+      {
+        "id": "KB-VER-1",
+        "statement": "Unit tests: `python -m unittest discover -s tests` -> exit code 0",
+        "source_ref": "KB-PACK",
+        "locator": "line 31 (Verification > Regression suite)"
+      },
+      {
+        "id": "KB-ARCH-1",
+        "statement": "The exporter lives in src/exporter.py and has no third-party imports.",
+        "source_ref": "KB-PACK",
+        "locator": "line 38 (Architecture > Modules)"
+      }
+    ],
+    "constraints": [
+      "SAFE-1: Standard library only."
+    ],
+    "exclusions": [
+      "Do not modify the frozen path src/core.py (Memory Bank safety entry)"
+    ],
+    "frozen_paths": [
+      "src/core.py"
+    ],
+    "verification": [
+      {
+        "id": "VER-1",
+        "description": "Unit tests",
+        "command": "python -m unittest discover -s tests",
+        "expected_result": "exit code 0",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    ]
+  }
+}

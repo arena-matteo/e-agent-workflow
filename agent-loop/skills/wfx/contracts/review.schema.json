@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "wfx review: the Evaluator's verdict on one delivered task (create-only, written by an agent)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "version", "review_id", "task_id", "revision", "iteration", "lens", "mode", "created_at", "reviewer", "dossier", "verdict", "summary", "criteria_assessment", "findings", "test_assessment", "kb_learnings", "limits"],
+  "properties": {
+    "kind": {"const": "review"},
+    "version": {"const": "1.0"},
+    "review_id": {"$ref": "#/$defs/id"},
+    "task_id": {"$ref": "#/$defs/id"},
+    "revision": {"type": "integer", "minimum": 1},
+    "iteration": {"type": "integer", "minimum": 1},
+    "lens": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,30}$"},
+    "mode": {"const": "delivery"},
+    "created_at": {"$ref": "#/$defs/timestamp"},
+    "reviewer": {"type": "string", "minLength": 1},
+    "dossier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "source_digest"],
+      "properties": {
+        "path": {"$ref": "#/$defs/relpath"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "source_digest": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "verdict": {"enum": ["APPROVE", "APPROVE_WITH_RESERVATIONS", "CHANGES_REQUESTED", "BLOCKED"]},
+    "summary": {"type": "string", "minLength": 1},
+    "criteria_assessment": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["criterion_ref", "status", "basis", "note"],
+        "properties": {
+          "criterion_ref": {"$ref": "#/$defs/id"},
+          "status": {"enum": ["MET", "PARTIAL", "NOT_MET", "UNVERIFIABLE"]},
+          "basis": {"enum": ["evidence", "code_read", "both", "none"]},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "severity", "category", "title", "description", "status"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "severity": {"enum": ["blocker", "major", "minor", "info"]},
+          "category": {"enum": ["correctness", "regression", "tests", "security", "scope", "maintainability", "docs", "evidence", "kb_conflict", "other"]},
+          "title": {"type": "string", "minLength": 3, "maxLength": 160},
+          "description": {"type": "string", "minLength": 1},
+          "status": {"enum": ["open", "resolved", "wont_fix"]},
+          "location": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path"],
+            "properties": {
+              "path": {"$ref": "#/$defs/relpath"},
+              "lines": {"type": "string", "minLength": 1},
+              "sha256": {"$ref": "#/$defs/sha256"}
+            }
+          },
+          "criterion_refs": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+          "evidence": {"type": "string", "minLength": 1},
+          "recommendation": {"type": "string", "minLength": 1},
+          "change_kind": {"enum": ["fix", "change_request", "evolution"]},
+          "verification_hint": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["instruction", "expected_result"],
+            "properties": {
+              "instruction": {"type": "string", "minLength": 1},
+              "expected_result": {"type": "string", "minLength": 1},
+              "kind": {"enum": ["command", "observation"]},
+              "match": {
+                "type": "object",
+                "additionalProperties": false,
+                "minProperties": 1,
+                "properties": {"exit_code": {"type": "integer"}, "regex": {"type": "string", "minLength": 1}}
+              }
+            }
+          },
+          "prior_ref": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*@r[0-9]+$"}
+        }
+      }
+    },
+    "previous_findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "status"],
+        "properties": {
+          "ref": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*@r[0-9]+$"},
+          "status": {"enum": ["resolved", "still_open", "wont_fix"]},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "test_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adequacy", "notes", "gaps"],
+      "properties": {
+        "adequacy": {"enum": ["adequate", "gaps", "missing", "not_assessed"]},
+        "notes": {"type": "string"},
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "target", "description", "suggested_check"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id"},
+              "target": {"$ref": "#/$defs/relpath"},
+              "description": {"type": "string", "minLength": 1},
+              "suggested_check": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["instruction", "expected_result"],
+                "properties": {
+                  "instruction": {"type": "string", "minLength": 1},
+                  "expected_result": {"type": "string", "minLength": 1}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "kb_learnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type", "statement"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "type": {"enum": ["decision", "lesson", "convention", "constraint", "progress", "issue", "context"]},
+          "statement": {"type": "string", "minLength": 3},
+          "source": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "limits": {"type": "array", "items": {"type": "string", "minLength": 1}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "relpath": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*\\\\)(?!.*:)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},
+    "timestamp": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$"}
+  }
+}

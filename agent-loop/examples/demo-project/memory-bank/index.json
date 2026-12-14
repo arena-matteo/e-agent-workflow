@@ -1,0 +1,193 @@
+{
+  "kind": "kb-index",
+  "version": "1.0",
+  "kb_dir": "memory-bank",
+  "digest": "91f32a424efaccda744d78d1b1106e1bdf98c9d3d59ad78db931224c8bdb4813",
+  "entries": [
+    {
+      "id": "active-context",
+      "path": "memory-bank/active-context.md",
+      "kind": "volatile",
+      "title": "Active context",
+      "summary": "What the team is working on now, open questions and the latest changes.",
+      "tags": [
+        "status"
+      ],
+      "paths": [],
+      "status": null,
+      "updated": "2026-12-11",
+      "lines": 23,
+      "sha256": "9f82dede747d7b27c584344b51f86ee655571b9de4b57206ba123c6d3cc59814",
+      "facts": []
+    },
+    {
+      "id": "architecture",
+      "path": "memory-bank/architecture.md",
+      "kind": "core",
+      "title": "Architecture",
+      "summary": "Modules.",
+      "tags": [
+        "architecture"
+      ],
+      "paths": [
+        "src/"
+      ],
+      "status": null,
+      "updated": "2026-12-11",
+      "lines": 14,
+      "sha256": "c45cbae33e5755cedce103008998dd402bba346c9269c0059aa4184ebd43e106",
+      "facts": [
+        "ARCH-1"
+      ]
+    },
+    {
+      "id": "conventions",
+      "path": "memory-bank/conventions.md",
+      "kind": "core",
+      "title": "Conventions",
+      "summary": "Naming, formatting, testing and workflow conventions that every change must follow.",
+      "tags": [
+        "conventions"
+      ],
+      "paths": [],
+      "status": null,
+      "updated": "2026-12-11",
+      "lines": 23,
+      "sha256": "5a88ad9cd05fc3dfda187dc64df35adda77b2cf9c1ce51ee85751fb099d15948",
+      "facts": [
+        "CONV-1",
+        "CONV-2",
+        "CONV-3"
+      ]
+    },
+    {
+      "id": "adr-0001",
+      "path": "memory-bank/decisions/ADR-0001-use-rfc-4180-quoting-for-every-csv.md",
+      "kind": "decision",
+      "title": "Use RFC 4180 quoting for every CSV output of the project",
+      "summary": "Use RFC 4180 quoting for every CSV output of the project",
+      "tags": [
+        "decision"
+      ],
+      "paths": [],
+      "status": "proposed",
+      "updated": "2026-12-11",
+      "lines": 42,
+      "sha256": "cb7ea83b243b7aec14040fa76870371c13724c92bf5949fe58493fd6d0954966",
+      "facts": [
+        "ADR1-1"
+      ]
+    },
+    {
+      "id": "glossary",
+      "path": "memory-bank/glossary.md",
+      "kind": "topic",
+      "title": "Glossary",
+      "summary": "Domain terms and their exact meaning in this project.",
+      "tags": [
+        "glossary"
+      ],
+      "paths": [],
+      "status": null,
+      "updated": "2026-12-11",
+      "lines": 13,
+      "sha256": "c84337cbe29077739542d71c2f0c31b2df42db7fb540808453a0e1afed7093dd",
+      "facts": [
+        "GLOS-1"
+      ]
+    },
+    {
+      "id": "progress",
+      "path": "memory-bank/progress.md",
+      "kind": "volatile",
+      "title": "Progress",
+      "summary": "What is done, in progress and next; known issues.",
+      "tags": [
+        "status"
+      ],
+      "paths": [],
+      "status": null,
+      "updated": "2026-12-11",
+      "lines": 25,
+      "sha256": "a5c73bc0ed2f9520eb6beab80d9f6b8c64932521c7acf2e1f85223a4ac2c6a05",
+      "facts": []
+    },
+    {
+      "id": "project-brief",
+      "path": "memory-bank/project-brief.md",
+      "kind": "core",
+      "title": "Project brief",
+      "summary": "What Demo is for, who it serves, and what it deliberately does not do.",
+      "tags": [
+        "overview"
+      ],
+      "paths": [],
+      "status": null,
+      "updated": "2026-12-11",
+      "lines": 23,
+      "sha256": "786b007b1c4be974ab919ec29acebf0b3d9bff3ac7476b7c5e16fd24cb8b872c",
+      "facts": [
+        "BRIEF-1",
+        "BRIEF-2",
+        "BRIEF-3"
+      ]
+    },
+    {
+      "id": "safety",
+      "path": "memory-bank/safety.md",
+      "kind": "safety",
+      "title": "Safety and preservation",
+      "summary": "Rules for every change.",
+      "tags": [
+        "safety"
+      ],
+      "paths": [],
+      "status": null,
+      "updated": "2026-12-11",
+      "lines": 17,
+      "sha256": "e450bac96f14caa05de490a9b25f23924f4573cca6606b5eaff262d28c423efe",
+      "facts": [
+        "SAFE-1"
+      ]
+    },
+    {
+      "id": "tech-stack",
+      "path": "memory-bank/tech-stack.md",
+      "kind": "core",
+      "title": "Tech stack",
+      "summary": "Languages, runtimes, frameworks and how the project is built and run.",
+      "tags": [
+        "stack",
+        "tooling"
+      ],
+      "paths": [],
+      "status": null,
+      "updated": "2026-12-11",
+      "lines": 21,
+      "sha256": "0ea120dd02c67e7b023d1b190e541408ac9b5ef93face75492dc3985f3e1006e",
+      "facts": [
+        "STACK-1",
+        "STACK-2",
+        "STACK-3"
+      ]
+    },
+    {
+      "id": "verification",
+      "path": "memory-bank/verification.md",
+      "kind": "verification",
+      "title": "Verification",
+      "summary": "Checks.",
+      "tags": [
+        "verification"
+      ],
+      "paths": [],
+      "status": null,
+      "updated": "2026-12-11",
+      "lines": 13,
+      "sha256": "fb21cbe03a914e920bed73808c4101dd014bdc1021401a847d04313d0eba38c6",
+      "facts": [
+        "VER-1"
+      ]
+    }
+  ]
+}

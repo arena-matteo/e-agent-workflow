@@ -1,0 +1,127 @@
+{
+  "kind": "request-packet",
+  "version": "1.0",
+  "task_id": "demo",
+  "revision": 1,
+  "iteration": 1,
+  "created_at": "2026-12-11T19:21:57Z",
+  "author": "human",
+  "raw_request": {
+    "text": "Add a CSV export function with a unit test to the demo exporter",
+    "sha256": "262bfb6ae82c6475f9a9e26f1a5fd2632a528d103d53f82dc004d95b859943a4"
+  },
+  "optimized": {
+    "objective": "Add a to_csv function to src/exporter.py with a unit test",
+    "task_class_hint": "small_change",
+    "change": null,
+    "scope": {
+      "allowed_paths": [
+        "src",
+        "tests"
+      ],
+      "exclusions": [
+        "Do not modify the frozen path src/core.py (Memory Bank safety entry)"
+      ],
+      "constraints": [
+        "SAFE-1: Standard library only."
+      ]
+    },
+    "acceptance_hints": [
+      {
+        "condition": "`python -c \"import sys; sys.path.insert(0, 'src'); import exporter; sys.exit(0 if exporter.to_csv([1, 2, 3]) == '1,2,3' else 1)\"` gives: exit code 0",
+        "verification": {
+          "kind": "command",
+          "instruction": "python -c \"import sys; sys.path.insert(0, 'src'); import exporter; sys.exit(0 if exporter.to_csv([1, 2, 3]) == '1,2,3' else 1)\"",
+          "expected_result": "exit code 0",
+          "match": {
+            "exit_code": 0
+          }
+        },
+        "id": "H1"
+      },
+      {
+        "condition": "`python -m unittest discover -s tests` gives: exit code 0",
+        "verification": {
+          "kind": "command",
+          "instruction": "python -m unittest discover -s tests",
+          "expected_result": "exit code 0",
+          "match": {
+            "exit_code": 0
+          }
+        },
+        "id": "H2"
+      }
+    ],
+    "non_goals": [],
+    "assumptions": [],
+    "blocking_questions": []
+  },
+  "envelope": {
+    "artifacts": [
+      {
+        "id": "REQ",
+        "path": "WORKFLOW_HANDOFFS/demo/orchestration/request.r1.md",
+        "purpose": "Optimized request for the Promptizer (r1, iteration 1)",
+        "sha256": "9aefc52048fbd8ad4e00f84b36fb6d63de6fb27df257b0994187cba6276850ba"
+      },
+      {
+        "id": "KB-PACK",
+        "path": "WORKFLOW_HANDOFFS/demo/context/kb-pack.r1.md",
+        "purpose": "Frozen Memory Bank context for this task (pack r1)",
+        "sha256": "d499854405e77473e7a3546379f8d4420234b2a462f0c29b33a56462ccb25caa"
+      }
+    ],
+    "facts": []
+  },
+  "quality": {
+    "passed": true,
+    "checks": [
+      {
+        "id": "objective",
+        "passed": true,
+        "detail": "one line of 8-400 characters stating the single outcome"
+      },
+      {
+        "id": "scope-paths",
+        "passed": true,
+        "detail": "allowed paths are workspace-relative"
+      },
+      {
+        "id": "frozen-paths",
+        "passed": true,
+        "detail": "no allowed path is inside a frozen path (src contains frozen paths: keep step paths away from them)"
+      },
+      {
+        "id": "acceptance",
+        "passed": true,
+        "detail": "at least one acceptance hint with a runnable check or an observable result"
+      },
+      {
+        "id": "questions",
+        "passed": true,
+        "detail": "at most one blocking question"
+      },
+      {
+        "id": "no-secrets",
+        "passed": true,
+        "detail": "no secret-looking content"
+      },
+      {
+        "id": "kb-context",
+        "passed": true,
+        "detail": "a Memory Bank context pack exists for this iteration"
+      },
+      {
+        "id": "length",
+        "passed": true,
+        "detail": "the Promptizer prompt stays under 6000 characters (1510)"
+      },
+      {
+        "id": "placeholders",
+        "passed": true,
+        "detail": "no unresolved <FILL> placeholder"
+      }
+    ]
+  },
+  "promptizer_prompt": "You are the Promptizer for task demo. Classify the request, gather only the minimum relevant context and write the task brief to WORKFLOW_HANDOFFS/demo/brief.r1.json (schema 2.0; start from `wf new brief demo`; replace every <FILL...> placeholder). Do not write the implementation prompt, the plan or code.\n\nRead the optimized request first: WORKFLOW_HANDOFFS/demo/orchestration/request.r1.md (sha256 9aefc52048fbd8ad4e00f84b36fb6d63de6fb27df257b0994187cba6276850ba).\n- Objective: Add a to_csv function to src/exporter.py with a unit test\n- Task class hint: small_change (confirm or correct it)\n- Allowed paths: src, tests\n- Exclusions: Do not modify the frozen path src/core.py (Memory Bank safety entry)\n- Constraints (request and Memory Bank): SAFE-1: Standard library only.\n- Acceptance hints: python -c \"import sys; sys.path.insert(0, 'src'); import exporter; sys.exit(0 if exporter.to_csv([1, 2, 3]) == '1,2,3' else 1)\" -> exit code 0; python -m unittest discover -s tests -> exit code 0\n- Non-goals: none stated\n\nIndex these as artifacts exactly as given (they carry real digests): REQ = WORKFLOW_HANDOFFS/demo/orchestration/request.r1.md, KB-PACK = WORKFLOW_HANDOFFS/demo/context/kb-pack.r1.md.\nCopy only the facts you rely on from the pack (`envelope.facts` of `WORKFLOW_HANDOFFS/demo/context/kb-pack.r1.json`), citing source_ref KB-PACK and the given locator.\nProject verification commands from the Memory Bank (use them for checks where they fit): python -m unittest discover -s tests -> exit code 0"
+}

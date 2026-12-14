@@ -1,0 +1,23 @@
+{
+  "objective": "<FILL: one sentence stating the single outcome, 8-400 characters>",
+  "task_class_hint": "small_change",
+  "scope": {
+    "allowed_paths": ["<FILL-allowed-path>"],
+    "exclusions": ["<FILL: what is explicitly out of scope>"],
+    "constraints": ["<FILL: a constraint that must hold>"]
+  },
+  "acceptance_hints": [
+    {
+      "condition": "<FILL: the observable condition that proves the outcome>",
+      "verification": {
+        "kind": "command",
+        "instruction": "<FILL: the exact check command>",
+        "expected_result": "<FILL: the expected result, e.g. exit code 0>",
+        "match": {"exit_code": 0}
+      }
+    }
+  ],
+  "non_goals": ["<FILL: what this request deliberately does not do>"],
+  "assumptions": ["<FILL: an inference you made, or remove the list entry>"],
+  "blocking_questions": []
+}

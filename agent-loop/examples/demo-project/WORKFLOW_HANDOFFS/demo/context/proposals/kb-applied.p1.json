@@ -1,0 +1,25 @@
+{
+  "kind": "kb-applied",
+  "version": "1.0",
+  "proposal_id": "demo.kbp1",
+  "task_id": "demo",
+  "applied_at": "2026-12-11T19:24:10Z",
+  "applied_by": "alex",
+  "proposal": {
+    "path": "WORKFLOW_HANDOFFS/demo/context/proposals/kb-proposal.p1.approved.json",
+    "sha256": "5bc640abc85a9e1e567fc009cddbffa3ae2f4736e42179e0401fd34164759ec8"
+  },
+  "files": [
+    {
+      "path": "memory-bank/conventions.md",
+      "before_sha256": "06300d85764a461783bdbb758b48a9367f02ac53c9c00e6c113f1771ffc011d7",
+      "after_sha256": "5a88ad9cd05fc3dfda187dc64df35adda77b2cf9c1ce51ee85751fb099d15948"
+    },
+    {
+      "path": "memory-bank/decisions/ADR-0001-use-rfc-4180-quoting-for-every-csv.md",
+      "before_sha256": null,
+      "after_sha256": "cb7ea83b243b7aec14040fa76870371c13724c92bf5949fe58493fd6d0954966"
+    }
+  ],
+  "index_digest": "91f32a424efaccda744d78d1b1106e1bdf98c9d3d59ad78db931224c8bdb4813"
+}

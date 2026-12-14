@@ -1,0 +1,18 @@
+{
+  "kind": "loop-event",
+  "version": "1.0",
+  "task_id": "demo",
+  "seq": 2,
+  "at": "2026-12-11T19:22:48Z",
+  "actor": "alex",
+  "type": "decision",
+  "data": {
+    "outcome": "iterate",
+    "reason": "fix the quoting",
+    "iteration": 1,
+    "gate": "ITERATE",
+    "reviews": [
+      "WORKFLOW_HANDOFFS/demo/reflection/review.r1.json"
+    ]
+  }
+}

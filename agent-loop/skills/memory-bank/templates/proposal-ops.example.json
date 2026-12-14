@@ -1,0 +1,28 @@
+{
+  "ops": [
+    {
+      "op": "append_section",
+      "file": "progress.md",
+      "heading": "Done",
+      "text": "- CSV export delivered and evaluated (report-export)."
+    },
+    {
+      "op": "append_section",
+      "file": "conventions.md",
+      "heading": "Lessons learned",
+      "text": "- [CONV-3] CSV exporters quote values that contain the delimiter (report-export)."
+    },
+    {
+      "op": "replace_section",
+      "file": "active-context.md",
+      "heading": "Current focus",
+      "text": "- JSON export is next."
+    },
+    {
+      "op": "set_field",
+      "file": "decisions/ADR-0001-csv-delimiter.md",
+      "field": "status",
+      "value": "superseded"
+    }
+  ]
+}

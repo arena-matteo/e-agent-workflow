@@ -1,0 +1,304 @@
+{
+  "kind": "review-dossier",
+  "version": "1.0",
+  "task_id": "demo",
+  "revision": 2,
+  "created_at": "2026-12-11T19:23:38Z",
+  "mode": "delivery",
+  "objective": "Quote CSV values that contain commas",
+  "workflow": {
+    "phase": "done",
+    "steps_source": "wf",
+    "approved_plan": {
+      "path": "WORKFLOW_HANDOFFS/demo/plan.r2.approved.json",
+      "revision": 2,
+      "sha256": "f2fa2fe54ba39123e3607fda842ecf105023811bf67363474ae612cfe537d044"
+    },
+    "risk": {
+      "level": "LOW",
+      "triggers": [
+        "Small test change, no higher trigger applies"
+      ]
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "action": "Create src/exporter.py with to_csv",
+        "paths": [
+          "src/exporter.py"
+        ],
+        "depends_on": [],
+        "state": "PASS",
+        "report": "WORKFLOW_HANDOFFS/demo/report.step-1.r1.json",
+        "report_sha256": "5d204d7fd83660d88451ecbd8ddac7c23348a38b41a66fba6f10cd054ac4f31b",
+        "correction_cycles": 0,
+        "changed_paths": [
+          "src/exporter.py"
+        ],
+        "carried_from": "WORKFLOW_HANDOFFS/demo/plan.r1.approved.json"
+      },
+      {
+        "id": "step-2",
+        "action": "Create tests/test_exporter.py",
+        "paths": [
+          "tests/test_exporter.py"
+        ],
+        "depends_on": [
+          "step-1"
+        ],
+        "state": "PASS",
+        "report": "WORKFLOW_HANDOFFS/demo/report.step-2.r1.json",
+        "report_sha256": "d8431cef5f57ded16c425b1ef1000894beb0850208ed0da8b0020e9c804f2b3a",
+        "correction_cycles": 0,
+        "changed_paths": [
+          "tests/test_exporter.py"
+        ],
+        "carried_from": "WORKFLOW_HANDOFFS/demo/plan.r1.approved.json"
+      },
+      {
+        "id": "step-3",
+        "action": "Quote values that contain commas",
+        "paths": [
+          "src/exporter.py"
+        ],
+        "depends_on": [
+          "step-2"
+        ],
+        "state": "PASS",
+        "report": "WORKFLOW_HANDOFFS/demo/report.step-3.r1.json",
+        "report_sha256": "74ad85a61759407746047475f33062ab5adce43b22449928f4cafeffa9403cb9",
+        "correction_cycles": 0,
+        "changed_paths": [
+          "src/exporter.py"
+        ],
+        "carried_from": null
+      }
+    ],
+    "blockers": [],
+    "notes": [],
+    "change": []
+  },
+  "scope": {
+    "allowed_paths": [
+      "src",
+      "tests",
+      "WORKFLOW_HANDOFFS/demo"
+    ],
+    "exclusions": [
+      "No change to src/core.py"
+    ],
+    "constraints": [
+      "Standard library only"
+    ]
+  },
+  "criteria": [
+    {
+      "id": "AC1",
+      "condition": "to_csv joins the values with commas",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -c \"import sys; sys.path.insert(0, 'src'); import exporter; sys.exit(0 if exporter.to_csv([1, 2, 3]) == '1,2,3' else 1)\"",
+        "expected_result": "exit code 0",
+        "match": {
+          "exit_code": 0
+        }
+      },
+      "steps": [
+        "step-1"
+      ],
+      "status": "PASS",
+      "results": [
+        {
+          "step": "step-1",
+          "status": "PASS",
+          "evidence": "exit_code=0; output_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidence_ref": {
+            "path": "WORKFLOW_HANDOFFS/demo/evidence/step-1.AC1.r1.json",
+            "sha256": "bfe5bab9685ada4238ae5fc3260fade4fb874315a7267b569b8c617f8cf8c7af",
+            "exists": true,
+            "current": true
+          },
+          "evidence_summary": {
+            "command": "python -c \"import sys; sys.path.insert(0, 'src'); import exporter; sys.exit(0 if exporter.to_csv([1, 2, 3]) == '1,2,3' else 1)\"",
+            "exit_code": 0,
+            "match_result": true,
+            "timed_out": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "AC2",
+      "condition": "the unit tests of the exporter pass",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -m unittest discover -s tests",
+        "expected_result": "exit code 0",
+        "match": {
+          "exit_code": 0
+        }
+      },
+      "steps": [
+        "step-2"
+      ],
+      "status": "PASS",
+      "results": [
+        {
+          "step": "step-2",
+          "status": "PASS",
+          "evidence": "exit_code=0; output_sha256=1a52ff93b2b7c8bc576900f70c9062f5baedb573cf55507ec33070c999cd9b12",
+          "evidence_ref": {
+            "path": "WORKFLOW_HANDOFFS/demo/evidence/step-2.AC2.r1.json",
+            "sha256": "80be9917837e78394d9a6eaa7b569414a338d640781ab4af32b9b633b17a1a29",
+            "exists": true,
+            "current": true
+          },
+          "evidence_summary": {
+            "command": "python -m unittest discover -s tests",
+            "exit_code": 0,
+            "match_result": true,
+            "timed_out": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "AC3",
+      "condition": "values that contain commas are quoted",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -c \"import sys; sys.path.insert(0, 'src'); import exporter; sys.exit(0 if exporter.to_csv(['a,b', 'c']) == '\\\"a,b\\\",c' else 1)\"",
+        "expected_result": "exit code 0",
+        "match": {
+          "exit_code": 0
+        }
+      },
+      "steps": [
+        "step-3"
+      ],
+      "status": "PASS",
+      "results": [
+        {
+          "step": "step-3",
+          "status": "PASS",
+          "evidence": "exit_code=0; output_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidence_ref": {
+            "path": "WORKFLOW_HANDOFFS/demo/evidence/step-3.AC3.r1.json",
+            "sha256": "2d7c1fdc73453a0e1c8695c451d78e071060f257b334200635543dd4a945d5bf",
+            "exists": true,
+            "current": true
+          },
+          "evidence_summary": {
+            "command": "python -c \"import sys; sys.path.insert(0, 'src'); import exporter; sys.exit(0 if exporter.to_csv(['a,b', 'c']) == '\\\"a,b\\\",c' else 1)\"",
+            "exit_code": 0,
+            "match_result": true,
+            "timed_out": false
+          }
+        }
+      ]
+    }
+  ],
+  "delivered": [
+    {
+      "path": "src/exporter.py",
+      "kind": "file",
+      "bytes": 164,
+      "lines": 7,
+      "sha256": "166c0e221584699675801680ba6bcff7bf1a25d53ed92e56ca6bdb46be5718b2",
+      "steps": [
+        "step-1",
+        "step-3"
+      ],
+      "in_scope": true
+    },
+    {
+      "path": "tests/test_exporter.py",
+      "kind": "file",
+      "bytes": 244,
+      "lines": 14,
+      "sha256": "b1377c707ec237f12fc397950a5f78b8f57f84e0aafa3da02d815494eebcdb59",
+      "steps": [
+        "step-2"
+      ],
+      "in_scope": true
+    }
+  ],
+  "integrity": {
+    "checked": true,
+    "all_ok": true,
+    "reason": null,
+    "artifacts": [
+      {
+        "path": "WORKFLOW_HANDOFFS/demo/plan.r2.approved.json",
+        "ok": true,
+        "errors": []
+      },
+      {
+        "path": "WORKFLOW_HANDOFFS/demo/prompt.r2.json",
+        "ok": true,
+        "errors": []
+      },
+      {
+        "path": "WORKFLOW_HANDOFFS/demo/brief.r2.json",
+        "ok": true,
+        "errors": []
+      },
+      {
+        "path": "WORKFLOW_HANDOFFS/demo/report.step-1.r1.json",
+        "ok": true,
+        "errors": []
+      },
+      {
+        "path": "WORKFLOW_HANDOFFS/demo/report.step-2.r1.json",
+        "ok": true,
+        "errors": []
+      },
+      {
+        "path": "WORKFLOW_HANDOFFS/demo/report.step-3.r1.json",
+        "ok": true,
+        "errors": []
+      }
+    ]
+  },
+  "kb": {
+    "pack": {
+      "path": "WORKFLOW_HANDOFFS/demo/context/kb-pack.r2.json",
+      "sha256": "74065642af3c807c6ec5ac73d233d03ca120f533342b17f47291cc9149073083",
+      "revision": 2
+    },
+    "drift": "current",
+    "constraints": [
+      "SAFE-1: Standard library only."
+    ],
+    "frozen_paths": [
+      "src/core.py"
+    ],
+    "verification": [
+      {
+        "id": "VER-1",
+        "description": "Unit tests",
+        "command": "python -m unittest discover -s tests",
+        "expected_result": "exit code 0",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    ],
+    "frozen_violations": []
+  },
+  "signals": [],
+  "history": {
+    "reviews": [
+      {
+        "path": "WORKFLOW_HANDOFFS/demo/reflection/review.r1.json",
+        "revision": 1,
+        "iteration": 1,
+        "lens": "general",
+        "verdict": "CHANGES_REQUESTED",
+        "open_blocker": 0,
+        "open_major": 1
+      }
+    ]
+  },
+  "source_digest": "01d9184440e8d173548fd9c924742d0bb76ed783de919acb62fb217b03d05afe"
+}

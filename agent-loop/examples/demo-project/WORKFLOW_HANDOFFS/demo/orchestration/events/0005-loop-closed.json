@@ -1,0 +1,13 @@
+{
+  "kind": "loop-event",
+  "version": "1.0",
+  "task_id": "demo",
+  "seq": 5,
+  "at": "2026-12-11T19:24:21Z",
+  "actor": "alex",
+  "type": "loop-closed",
+  "data": {
+    "outcome": "accepted",
+    "reason": "delivered and evaluated"
+  }
+}

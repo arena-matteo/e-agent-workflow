@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.0",
+  "task_id": "demo",
+  "handoff_id": "demo.report.step-2.r1",
+  "revision": 1,
+  "created_at": "2026-12-11T19:22:25Z",
+  "stage": "report",
+  "producer": "Executor",
+  "consumer": "User",
+  "predecessor": {
+    "path": "WORKFLOW_HANDOFFS/demo/plan.r1.approved.json",
+    "handoff_id": "demo.plan.r1.approved",
+    "revision": 1,
+    "sha256": "d752c757a3562debab1673e67d4f8094894bebf9f912c4e14b0084da3f9d1845"
+  },
+  "intent": {
+    "objective": "Add a CSV export function to src/exporter.py with a unit test",
+    "task_class": "small_change"
+  },
+  "scope": {
+    "allowed_paths": [
+      "src",
+      "tests",
+      "WORKFLOW_HANDOFFS/demo"
+    ],
+    "exclusions": [
+      "No change to src/core.py"
+    ],
+    "constraints": [
+      "SAFE-1: Standard library only."
+    ]
+  },
+  "context": {
+    "facts": [],
+    "assumptions": [],
+    "blocking_unknowns": []
+  },
+  "artifacts": [
+    {
+      "id": "PLAN",
+      "path": "WORKFLOW_HANDOFFS/demo/plan.r1.approved.json",
+      "purpose": "Approved plan executed by this report",
+      "sha256": "d752c757a3562debab1673e67d4f8094894bebf9f912c4e14b0084da3f9d1845"
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC1",
+      "condition": "to_csv joins the values with commas",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -c \"import sys; sys.path.insert(0, 'src'); import exporter; sys.exit(0 if exporter.to_csv([1, 2, 3]) == '1,2,3' else 1)\"",
+        "expected_result": "exit code 0",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "AC2",
+      "condition": "the unit tests of the exporter pass",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -m unittest discover -s tests",
+        "expected_result": "exit code 0",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    }
+  ],
+  "approval": {
+    "status": "pending",
+    "evidence": null
+  },
+  "payload": {
+    "plan_ref": "PLAN",
+    "step_id": "step-2",
+    "status": "PASS",
+    "correction_cycles": 0,
+    "changed_paths": [
+      "tests/test_exporter.py"
+    ],
+    "results": [
+      {
+        "criterion_ref": "AC2",
+        "status": "PASS",
+        "evidence": "exit_code=0; output_sha256=1a52ff93b2b7c8bc576900f70c9062f5baedb573cf55507ec33070c999cd9b12",
+        "evidence_ref": {
+          "path": "WORKFLOW_HANDOFFS/demo/evidence/step-2.AC2.r1.json",
+          "sha256": "80be9917837e78394d9a6eaa7b569414a338d640781ab4af32b9b633b17a1a29"
+        }
+      }
+    ],
+    "next_step": null
+  },
+  "next_action": "Human reviews the report; the next step starts only on an explicit go-ahead."
+}

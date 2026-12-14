@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "wfx kb-index: machine-readable index of a Memory Bank (generated, never hand-edited)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "version", "kb_dir", "digest", "entries"],
+  "properties": {
+    "kind": {"const": "kb-index"},
+    "version": {"const": "1.0"},
+    "kb_dir": {"type": "string", "minLength": 1},
+    "digest": {"$ref": "#/$defs/sha256"},
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "path", "kind", "title", "summary", "tags", "paths", "status", "updated", "lines", "sha256", "facts"],
+        "properties": {
+          "id": {"$ref": "#/$defs/kbid"},
+          "path": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["core", "safety", "verification", "topic", "volatile", "decision"]},
+          "title": {"type": "string", "minLength": 1},
+          "summary": {"type": "string", "minLength": 1},
+          "tags": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "paths": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "status": {"enum": [null, "proposed", "accepted", "superseded", "rejected"]},
+          "updated": {"$ref": "#/$defs/date"},
+          "lines": {"type": "integer", "minimum": 0},
+          "sha256": {"$ref": "#/$defs/sha256"},
+          "facts": {"type": "array", "items": {"$ref": "#/$defs/factid"}}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "kbid": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+    "factid": {"type": "string", "pattern": "^[A-Z][A-Z0-9]{1,9}-[0-9]{1,4}$"},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+  }
+}

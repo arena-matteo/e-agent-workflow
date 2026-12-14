@@ -1,0 +1,235 @@
+{
+  "kind": "review-dossier",
+  "version": "1.0",
+  "task_id": "demo",
+  "revision": 1,
+  "created_at": "2026-12-11T19:22:36Z",
+  "mode": "delivery",
+  "objective": "Add a CSV export function to src/exporter.py with a unit test",
+  "workflow": {
+    "phase": "done",
+    "steps_source": "wf",
+    "approved_plan": {
+      "path": "WORKFLOW_HANDOFFS/demo/plan.r1.approved.json",
+      "revision": 1,
+      "sha256": "d752c757a3562debab1673e67d4f8094894bebf9f912c4e14b0084da3f9d1845"
+    },
+    "risk": {
+      "level": "LOW",
+      "triggers": [
+        "Small test change, no higher trigger applies"
+      ]
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "action": "Create src/exporter.py with to_csv",
+        "paths": [
+          "src/exporter.py"
+        ],
+        "depends_on": [],
+        "state": "PASS",
+        "report": "WORKFLOW_HANDOFFS/demo/report.step-1.r1.json",
+        "report_sha256": "5d204d7fd83660d88451ecbd8ddac7c23348a38b41a66fba6f10cd054ac4f31b",
+        "correction_cycles": 0,
+        "changed_paths": [
+          "src/exporter.py"
+        ],
+        "carried_from": null
+      },
+      {
+        "id": "step-2",
+        "action": "Create tests/test_exporter.py",
+        "paths": [
+          "tests/test_exporter.py"
+        ],
+        "depends_on": [
+          "step-1"
+        ],
+        "state": "PASS",
+        "report": "WORKFLOW_HANDOFFS/demo/report.step-2.r1.json",
+        "report_sha256": "d8431cef5f57ded16c425b1ef1000894beb0850208ed0da8b0020e9c804f2b3a",
+        "correction_cycles": 0,
+        "changed_paths": [
+          "tests/test_exporter.py"
+        ],
+        "carried_from": null
+      }
+    ],
+    "blockers": [],
+    "notes": [],
+    "change": []
+  },
+  "scope": {
+    "allowed_paths": [
+      "src",
+      "tests",
+      "WORKFLOW_HANDOFFS/demo"
+    ],
+    "exclusions": [
+      "No change to src/core.py"
+    ],
+    "constraints": [
+      "SAFE-1: Standard library only."
+    ]
+  },
+  "criteria": [
+    {
+      "id": "AC1",
+      "condition": "to_csv joins the values with commas",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -c \"import sys; sys.path.insert(0, 'src'); import exporter; sys.exit(0 if exporter.to_csv([1, 2, 3]) == '1,2,3' else 1)\"",
+        "expected_result": "exit code 0",
+        "match": {
+          "exit_code": 0
+        }
+      },
+      "steps": [
+        "step-1"
+      ],
+      "status": "PASS",
+      "results": [
+        {
+          "step": "step-1",
+          "status": "PASS",
+          "evidence": "exit_code=0; output_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidence_ref": {
+            "path": "WORKFLOW_HANDOFFS/demo/evidence/step-1.AC1.r1.json",
+            "sha256": "bfe5bab9685ada4238ae5fc3260fade4fb874315a7267b569b8c617f8cf8c7af",
+            "exists": true,
+            "current": true
+          },
+          "evidence_summary": {
+            "command": "python -c \"import sys; sys.path.insert(0, 'src'); import exporter; sys.exit(0 if exporter.to_csv([1, 2, 3]) == '1,2,3' else 1)\"",
+            "exit_code": 0,
+            "match_result": true,
+            "timed_out": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "AC2",
+      "condition": "the unit tests of the exporter pass",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -m unittest discover -s tests",
+        "expected_result": "exit code 0",
+        "match": {
+          "exit_code": 0
+        }
+      },
+      "steps": [
+        "step-2"
+      ],
+      "status": "PASS",
+      "results": [
+        {
+          "step": "step-2",
+          "status": "PASS",
+          "evidence": "exit_code=0; output_sha256=1a52ff93b2b7c8bc576900f70c9062f5baedb573cf55507ec33070c999cd9b12",
+          "evidence_ref": {
+            "path": "WORKFLOW_HANDOFFS/demo/evidence/step-2.AC2.r1.json",
+            "sha256": "80be9917837e78394d9a6eaa7b569414a338d640781ab4af32b9b633b17a1a29",
+            "exists": true,
+            "current": true
+          },
+          "evidence_summary": {
+            "command": "python -m unittest discover -s tests",
+            "exit_code": 0,
+            "match_result": true,
+            "timed_out": false
+          }
+        }
+      ]
+    }
+  ],
+  "delivered": [
+    {
+      "path": "src/exporter.py",
+      "kind": "file",
+      "bytes": 70,
+      "lines": 2,
+      "sha256": "6b829ef19dfc79482a06f4e7223b7a86d0bdbcf6e6ab8e593b8a7a4351fd5e87",
+      "steps": [
+        "step-1"
+      ],
+      "in_scope": true
+    },
+    {
+      "path": "tests/test_exporter.py",
+      "kind": "file",
+      "bytes": 244,
+      "lines": 14,
+      "sha256": "b1377c707ec237f12fc397950a5f78b8f57f84e0aafa3da02d815494eebcdb59",
+      "steps": [
+        "step-2"
+      ],
+      "in_scope": true
+    }
+  ],
+  "integrity": {
+    "checked": true,
+    "all_ok": true,
+    "reason": null,
+    "artifacts": [
+      {
+        "path": "WORKFLOW_HANDOFFS/demo/plan.r1.approved.json",
+        "ok": true,
+        "errors": []
+      },
+      {
+        "path": "WORKFLOW_HANDOFFS/demo/prompt.r1.json",
+        "ok": true,
+        "errors": []
+      },
+      {
+        "path": "WORKFLOW_HANDOFFS/demo/brief.r1.json",
+        "ok": true,
+        "errors": []
+      },
+      {
+        "path": "WORKFLOW_HANDOFFS/demo/report.step-1.r1.json",
+        "ok": true,
+        "errors": []
+      },
+      {
+        "path": "WORKFLOW_HANDOFFS/demo/report.step-2.r1.json",
+        "ok": true,
+        "errors": []
+      }
+    ]
+  },
+  "kb": {
+    "pack": {
+      "path": "WORKFLOW_HANDOFFS/demo/context/kb-pack.r1.json",
+      "sha256": "c89a5ac00606a5e9b6d0d11090b29ed7c2950a18ca7f97c82d0995b8d2006f85",
+      "revision": 1
+    },
+    "drift": "current",
+    "constraints": [
+      "SAFE-1: Standard library only."
+    ],
+    "frozen_paths": [
+      "src/core.py"
+    ],
+    "verification": [
+      {
+        "id": "VER-1",
+        "description": "Unit tests",
+        "command": "python -m unittest discover -s tests",
+        "expected_result": "exit code 0",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    ],
+    "frozen_violations": []
+  },
+  "signals": [],
+  "history": {
+    "reviews": []
+  },
+  "source_digest": "c1f8d083202eb72989ebf4f2685a7d4735246d915004b887e7940e710981aec0"
+}

@@ -1,0 +1,110 @@
+{
+  "schema_version": "2.0",
+  "task_id": "demo",
+  "handoff_id": "demo.report.step-3.r1",
+  "revision": 1,
+  "created_at": "2026-12-11T19:23:26Z",
+  "stage": "report",
+  "producer": "Executor",
+  "consumer": "User",
+  "predecessor": {
+    "path": "WORKFLOW_HANDOFFS/demo/plan.r2.approved.json",
+    "handoff_id": "demo.plan.r2.approved",
+    "revision": 2,
+    "sha256": "f2fa2fe54ba39123e3607fda842ecf105023811bf67363474ae612cfe537d044"
+  },
+  "intent": {
+    "objective": "Quote CSV values that contain commas",
+    "task_class": "small_change"
+  },
+  "scope": {
+    "allowed_paths": [
+      "src",
+      "tests",
+      "WORKFLOW_HANDOFFS/demo"
+    ],
+    "exclusions": [
+      "No change to src/core.py"
+    ],
+    "constraints": [
+      "Standard library only"
+    ]
+  },
+  "context": {
+    "facts": [],
+    "assumptions": [],
+    "blocking_unknowns": []
+  },
+  "artifacts": [
+    {
+      "id": "PLAN",
+      "path": "WORKFLOW_HANDOFFS/demo/plan.r2.approved.json",
+      "purpose": "Approved plan executed by this report",
+      "sha256": "f2fa2fe54ba39123e3607fda842ecf105023811bf67363474ae612cfe537d044"
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC1",
+      "condition": "to_csv joins the values with commas",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -c \"import sys; sys.path.insert(0, 'src'); import exporter; sys.exit(0 if exporter.to_csv([1, 2, 3]) == '1,2,3' else 1)\"",
+        "expected_result": "exit code 0",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "AC2",
+      "condition": "the unit tests of the exporter pass",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -m unittest discover -s tests",
+        "expected_result": "exit code 0",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "AC3",
+      "condition": "values that contain commas are quoted",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -c \"import sys; sys.path.insert(0, 'src'); import exporter; sys.exit(0 if exporter.to_csv(['a,b', 'c']) == '\\\"a,b\\\",c' else 1)\"",
+        "expected_result": "exit code 0",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    }
+  ],
+  "approval": {
+    "status": "pending",
+    "evidence": null
+  },
+  "payload": {
+    "plan_ref": "PLAN",
+    "step_id": "step-3",
+    "status": "PASS",
+    "correction_cycles": 0,
+    "changed_paths": [
+      "src/exporter.py"
+    ],
+    "results": [
+      {
+        "criterion_ref": "AC3",
+        "status": "PASS",
+        "evidence": "exit_code=0; output_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "evidence_ref": {
+          "path": "WORKFLOW_HANDOFFS/demo/evidence/step-3.AC3.r1.json",
+          "sha256": "2d7c1fdc73453a0e1c8695c451d78e071060f257b334200635543dd4a945d5bf"
+        }
+      }
+    ],
+    "next_step": null
+  },
+  "next_action": "Human reviews the report; the next step starts only on an explicit go-ahead."
+}

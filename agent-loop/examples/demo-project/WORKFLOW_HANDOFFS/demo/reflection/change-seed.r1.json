@@ -1,0 +1,150 @@
+{
+  "kind": "change-seed",
+  "version": "1.0",
+  "seed_id": "demo.seed.r1",
+  "task_id": "demo",
+  "revision": 1,
+  "iteration": 1,
+  "created_at": "2026-12-11T19:22:52Z",
+  "from_review": [
+    {
+      "path": "WORKFLOW_HANDOFFS/demo/reflection/review.r1.json",
+      "sha256": "1115696d63441ee46d56bc8d17ac16ca5694217197a2f39616e08ccd7409a3f9",
+      "review_id": "demo.review.r1"
+    }
+  ],
+  "change": {
+    "kind": "fix",
+    "trigger": "Review demo.review.r1: 1 open finding(s) after delivery",
+    "observed": "F1: to_csv does not quote values that contain commas",
+    "expected": "AC1: to_csv joins the values with commas; Quote values with commas"
+  },
+  "baseline_plan": {
+    "path": "WORKFLOW_HANDOFFS/demo/plan.r1.approved.json",
+    "revision": 1,
+    "sha256": "d752c757a3562debab1673e67d4f8094894bebf9f912c4e14b0084da3f9d1845"
+  },
+  "envelope": {
+    "artifacts": [
+      {
+        "id": "SD-PLAN",
+        "path": "WORKFLOW_HANDOFFS/demo/plan.r1.approved.json",
+        "purpose": "Baseline approved plan of the change (revision 1)",
+        "sha256": "d752c757a3562debab1673e67d4f8094894bebf9f912c4e14b0084da3f9d1845"
+      },
+      {
+        "id": "SD-RPT-step-1",
+        "path": "WORKFLOW_HANDOFFS/demo/report.step-1.r1.json",
+        "purpose": "Report of step step-1 (baseline evidence)",
+        "sha256": "5d204d7fd83660d88451ecbd8ddac7c23348a38b41a66fba6f10cd054ac4f31b"
+      },
+      {
+        "id": "SD-RPT-step-2",
+        "path": "WORKFLOW_HANDOFFS/demo/report.step-2.r1.json",
+        "purpose": "Report of step step-2 (baseline evidence)",
+        "sha256": "d8431cef5f57ded16c425b1ef1000894beb0850208ed0da8b0020e9c804f2b3a"
+      },
+      {
+        "id": "SD-REVIEW",
+        "path": "WORKFLOW_HANDOFFS/demo/reflection/review.r1.json",
+        "purpose": "Review that found the issue (general lens)",
+        "sha256": "1115696d63441ee46d56bc8d17ac16ca5694217197a2f39616e08ccd7409a3f9"
+      },
+      {
+        "id": "SD-DOSSIER",
+        "path": "WORKFLOW_HANDOFFS/demo/reflection/dossier.r1.json",
+        "purpose": "Dossier the review is based on",
+        "sha256": "dc559e75ed190537085eecac0c58563247eceebd8a15b27bd2a0edfa0cf655bc"
+      },
+      {
+        "id": "KB-PACK",
+        "path": "WORKFLOW_HANDOFFS/demo/context/kb-pack.r1.md",
+        "purpose": "Frozen Memory Bank context for this task (pack r1)",
+        "sha256": "d499854405e77473e7a3546379f8d4420234b2a462f0c29b33a56462ccb25caa"
+      }
+    ],
+    "facts": [
+      {
+        "id": "SD-F1",
+        "statement": "major correctness: to_csv does not quote values that contain commas - A value like 'a,b' makes an ambiguous row.",
+        "source_ref": "SD-REVIEW",
+        "locator": "findings[F1] at src/exporter.py"
+      }
+    ]
+  },
+  "affected_paths": [
+    "src/exporter.py",
+    "tests/test_exporter.py"
+  ],
+  "candidate_criteria": {
+    "change": [
+      {
+        "id": "CR1",
+        "condition": "Finding F1 is resolved: to_csv does not quote values that contain commas",
+        "verification": {
+          "kind": "command",
+          "instruction": "python -c \"import sys; sys.path.insert(0, 'src'); import exporter; sys.exit(0 if exporter.to_csv(['a,b', 'c']) == '\\\"a,b\\\",c' else 1)\"",
+          "expected_result": "exit code 0",
+          "match": {
+            "exit_code": 0
+          }
+        }
+      }
+    ],
+    "regression": [
+      {
+        "id": "REG1",
+        "condition": "Existing behaviour unchanged: Unit tests",
+        "verification": {
+          "kind": "command",
+          "instruction": "python -m unittest discover -s tests",
+          "expected_result": "exit code 0",
+          "match": {
+            "exit_code": 0
+          }
+        }
+      },
+      {
+        "id": "REG2",
+        "condition": "Criterion AC1 still holds: to_csv joins the values with commas",
+        "verification": {
+          "kind": "command",
+          "instruction": "python -c \"import sys; sys.path.insert(0, 'src'); import exporter; sys.exit(0 if exporter.to_csv([1, 2, 3]) == '1,2,3' else 1)\"",
+          "expected_result": "exit code 0",
+          "match": {
+            "exit_code": 0
+          }
+        }
+      }
+    ]
+  },
+  "constraints": [
+    "SAFE-1: Standard library only."
+  ],
+  "out_of_scope": [
+    "No change outside the findings listed here",
+    "No change to files listed under frozen paths",
+    "src/core.py"
+  ],
+  "test_seeds": [
+    {
+      "id": "TS1",
+      "target": "tests/test_exporter.py",
+      "description": "no test for commas",
+      "suggested_check": {
+        "instruction": "python -m unittest discover -s tests",
+        "expected_result": "exit code 0"
+      },
+      "plan_role": "pin"
+    }
+  ],
+  "regression_hint": {
+    "suite_commands": [
+      "python -m unittest discover -s tests",
+      "python -c \"import sys; sys.path.insert(0, 'src'); import exporter; sys.exit(0 if exporter.to_csv([1, 2, 3]) == '1,2,3' else 1)\""
+    ],
+    "note": "Run the same suite before (baseline) and after (post) the change; the commands above are the candidates."
+  },
+  "deferred": [],
+  "promptizer_handoff": "Task demo: this is a CHANGE to delivered work (kind=fix), not a new task. Keep the task slug and follow skills/change-assurance/SKILL.md.\nWrite the change brief to WORKFLOW_HANDOFFS/demo/brief.r2.json (schema 2.0, start from `wf new brief demo`; replace every <FILL...> placeholder).\nSet payload.change {kind: fix, baseline_plan {path: WORKFLOW_HANDOFFS/demo/plan.r1.approved.json, revision: 1}, trigger} and begin payload.summary with the line `CHANGE kind=fix task=demo baseline_plan=WORKFLOW_HANDOFFS/demo/plan.r1.approved.json rev=1`, then the trigger and observed vs expected.\nRead the change seed WORKFLOW_HANDOFFS/demo/reflection/change-seed.r1.json: index the items of its envelope.artifacts as artifacts (copy them as they are, they carry real digests), copy only the facts you rely on from envelope.facts, and use candidate_criteria as the starting point of the CRn and REGn criteria that the Prompter will finalize.\nObserved: F1: to_csv does not quote values that contain commas\nExpected: AC1: to_csv joins the values with commas; Quote values with commas\nCandidate scope (affected paths): src/exporter.py, tests/test_exporter.py, plus WORKFLOW_HANDOFFS/demo/ (the change path needs the task folder in scope)\nConstraints: SAFE-1: Standard library only.\nDo not write the implementation prompt, the plan or code."
+}
