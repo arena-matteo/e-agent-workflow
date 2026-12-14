@@ -51,4 +51,6 @@ The CI matrix of this repository is listed in `.github/workflows/ci.yml`.
 
 ## Reporting problems
 
-The repository currently accepts interactions from collaborators only. If you use a fork, record problems there with: the commit of this repository, the platform and Python version, the exact command, its output, and (when possible) the task folder involved with secrets removed.
+Security problems: report them privately as described in [SECURITY.md](../SECURITY.md).
+
+For everything else: the repository currently accepts interactions from collaborators only. If you use a fork, record problems there with: the commit of this repository, the platform and Python version, the exact command, its output, and (when possible) the task folder involved with secrets removed.
