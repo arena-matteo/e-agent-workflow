@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Enforce Conventional Commits on the subject line.
+#   <type>[(scope)][!]: <imperative subject>   (subject line <= 72 chars)
+# Allowed types: feat fix docs refactor test chore build ci perf
+set -euo pipefail
+
+msg_file="$1"
+# First non-comment line is the subject.
+subject="$(grep -v '^#' "$msg_file" | head -n 1 | sed 's/[[:space:]]*$//')"
+
+# Let git's own merge/revert/fixup/squash messages through.
+if [[ "$subject" =~ ^(Merge|Revert\ \"|fixup!|squash!|amend!) ]]; then
+  exit 0
+fi
+
+types='feat|fix|docs|refactor|test|chore|build|ci|perf'
+pattern="^(${types})(\([a-z0-9][a-z0-9._/-]*\))?!?: [^[:space:]].*$"
+
+fail() {
+  {
+    echo "commit-msg: $1"
+    echo "  subject: \"$subject\""
+    echo "  expected: <type>[(scope)][!]: <imperative subject>, at most 72 characters"
+    echo "  types: ${types//|/, }"
+    echo "  example: feat(wfx): add a lens filter to reflect gate"
+  } >&2
+  exit 1
+}
+
+[[ -n "$subject" ]] || fail "empty subject"
+[[ "$subject" =~ $pattern ]] || fail "not a Conventional Commit"
+(( ${#subject} <= 72 )) || fail "subject is ${#subject} characters (max 72)"
+
+description="${subject#*: }"
+first_word="${description%% *}"
+# Imperative mood heuristic: reject a past-tense or 3rd-person first word.
+if [[ "$first_word" =~ ^[A-Za-z]+(ed|ing)$ && ! "$first_word" =~ ^(embed|feed|need|seed|shed|speed|bring|ring|sing|string|swing|ping)$ ]] \
+   || [[ "$first_word" =~ ^[a-z]+[^s]s$ && ! "$first_word" =~ ^(process|address|access|bypass|focus|pass|canvas|alias|status|redress|this|its|plus|gas|lens|class|bus)$ ]]; then
+  fail "use the imperative mood (\"add\", not \"added\"/\"adds\"/\"adding\")"
+fi
+[[ "$description" != *. ]] || fail "do not end the subject with a period"
+exit 0
